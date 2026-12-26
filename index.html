@@ -1121,6 +1121,77 @@
         0 0 16px rgba(250, 204, 21, 0.75);
     }
 
+    /* Animated slapping hand stamp (works on MOBILE & desktop!) */
+    .slap-hand-fx {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: 78px;
+      height: 78px;
+      margin-left: -39px;
+      margin-top: -39px;
+      pointer-events: none;
+      z-index: 8;
+      transform-origin: 70% 80%;
+      animation: handSmack 0.36s cubic-bezier(0.12, 1.35, 0.32, 1) forwards;
+    }
+
+    @keyframes handSmack {
+      0% {
+        opacity: 0;
+        transform: translate(34px, -26px) rotate(38deg) scale(1.15);
+      }
+      28% {
+        opacity: 1;
+        transform: translate(-6px, 4px) rotate(-22deg) scale(1.02);
+      }
+      55% {
+        opacity: 1;
+        transform: translate(-2px, 2px) rotate(-14deg) scale(0.96);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-10px, 12px) rotate(-28deg) scale(0.82);
+      }
+    }
+
+    /* Expanding comic shockwave ring on slap */
+    .slap-ring-fx {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 2px var(--ink);
+      pointer-events: none;
+      z-index: 6;
+      animation: ringExpand 0.38s ease-out forwards;
+    }
+
+    body.mode-elon .slap-ring-fx {
+      border-color: #fde047;
+    }
+
+    @keyframes ringExpand {
+      0% {
+        opacity: 0.95;
+        transform: scale(0.6);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(3.4);
+      }
+    }
+
+    /* Slight rosy smack flash on hit face */
+    .hole.whacked .face-btn img {
+      filter: sepia(0.28) saturate(1.9) hue-rotate(-22deg) brightness(1.08);
+    }
+
     /* Coin pop particles for Elon Wealth mode */
     .coin-fx {
       position: absolute;
@@ -1762,8 +1833,45 @@
       });
     }
 
+    // Spawn animated slapping hand + shockwave ring (gives awesome mobile slap feel!)
+    function spawnSlapHandFX(hole) {
+      const fxLayer = hole.querySelector(".fx-layer");
+
+      // Expanding impact shockwave ring
+      const ring = document.createElement("div");
+      ring.className = "slap-ring-fx";
+      fxLayer.appendChild(ring);
+      setTimeout(() => ring.remove(), 400);
+
+      // Swinging cartoon hand SVG right over the face
+      const isElon = currentMode === "elon";
+      const palmFill = isElon ? "#fde047" : "#ffcf99";
+      const lineColor = isElon ? "#4ade80" : "#ffd93d";
+
+      const hand = document.createElement("div");
+      hand.className = "slap-hand-fx";
+      hand.innerHTML = `
+        <svg viewBox="0 0 64 64" width="78" height="78" aria-hidden="true">
+          <path d="M22 31V14a3.5 3.5 0 0 1 7 0v13m0-15a3.5 3.5 0 0 1 7 0v15m0-13a3.5 3.5 0 0 1 7 0v16m0-10a3.5 3.5 0 0 1 7 0v18c0 9.5-6.5 16-15.5 16H27c-6.5 0-11.5-4.5-14-10.5l-4.5-10a3.5 3.5 0 0 1 6.2-3.2L19 32"
+            fill="${palmFill}" stroke="#2c225a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6 12l8 5M9 24h8M14 5l4 8"
+            stroke="${lineColor}" stroke-width="3.8" stroke-linecap="round"/>
+        </svg>
+      `;
+      fxLayer.appendChild(hand);
+      setTimeout(() => hand.remove(), 380);
+
+      // Crisp short haptic thump on supported mobile phones (Android Chrome)
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate([16, 18, 28]);
+        }
+      } catch (err) {}
+    }
+
     // Spawn cartoon SVG stars (or flying coins in Elon mode) and floating points
     function spawnHitEffects(hole, pointsEarned) {
+      spawnSlapHandFX(hole);
       const fxLayer = hole.querySelector(".fx-layer");
 
       if (currentMode === "elon") {
