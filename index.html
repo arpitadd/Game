@@ -887,6 +887,172 @@
       box-shadow: 0 0 0 3px rgba(255, 93, 143, 0.25);
     }
 
+    /* Live Combo / Streak badge floating above the board */
+    .combo-bar {
+      min-height: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .combo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      background: linear-gradient(90deg, #ff8c42, #ff5d8f);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      box-shadow: 0 3px 0 var(--ink);
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .combo-pill.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .combo-pill.hot {
+      background: linear-gradient(90deg, #facc15, #f97316, #ef4444);
+      color: #1e1640;
+      animation: pulseTime 0.38s ease-in-out infinite alternate;
+    }
+
+    /* Viral Share Buttons inside Game Over overlay */
+    .share-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .share-btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 900;
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 3px solid var(--ink);
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .share-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .share-btn.wa {
+      background: #25d366;
+      color: #fff;
+    }
+
+    .share-btn.copy {
+      background: #38bdf8;
+      color: #1e1640;
+    }
+
+    /* Achievements & Stats mini card */
+    .ach-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 0 var(--ink);
+    }
+
+    .ach-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .ach-mini-stats {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #6b5e99;
+    }
+
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .ach-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      border: 2px solid rgba(44, 34, 90, 0.2);
+      background: rgba(44, 34, 90, 0.05);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #7c729c;
+      opacity: 0.7;
+    }
+
+    .ach-badge.unlocked {
+      opacity: 1;
+      border-color: var(--ink);
+      background: #fef08a;
+      color: var(--ink);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    /* Tasteful Ad / Sponsor Slot (plug in Google AdSense or sponsor banner later) */
+    .sponsor-slot {
+      width: 100%;
+      border: 2px dashed rgba(44, 34, 90, 0.35);
+      border-radius: 14px;
+      padding: 8px 12px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.55);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #4d4278;
+    }
+
+    /* Quick arcade "GO!" flash on round start */
+    .go-flash {
+      position: fixed;
+      left: 50%;
+      top: 42%;
+      transform: translate(-50%, -50%) scale(0.5);
+      font-size: clamp(3rem, 15vw, 5.2rem);
+      font-weight: 900;
+      color: #ffd93d;
+      text-shadow:
+        -3px -3px 0 var(--ink),
+         3px -3px 0 var(--ink),
+        -3px  3px 0 var(--ink),
+         3px  3px 0 var(--ink),
+         0 8px 0 var(--ink);
+      pointer-events: none;
+      z-index: 60;
+      animation: goPop 0.65s cubic-bezier(0.18, 1.35, 0.36, 1) forwards;
+    }
+
+    @keyframes goPop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(-8deg); }
+      35% { opacity: 1; transform: translate(-50%, -50%) scale(1.18) rotate(3deg); }
+      75% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, -62%) scale(1.3); }
+    }
+
     /* Landscape phones: fit everything comfortably without scrolling */
     @media (max-height: 620px) and (orientation: landscape) {
       body {
@@ -967,6 +1133,10 @@
     </section>
 
     <!-- 3x3 Hole Grid -->
+    <div class="combo-bar" aria-live="polite">
+      <div class="combo-pill" id="comboPill">🔥 <span id="comboText">3 Streak • x2!</span></div>
+    </div>
+
     <section class="board-wrap" aria-label="Whack-a-Face board">
       <div class="grid" id="grid"></div>
 
@@ -977,7 +1147,11 @@
           <h2 id="overTitle">Time's Up!</h2>
           <div class="overlay-score" id="finalScoreVal">0</div>
           <div class="overlay-best">Best on <span id="overLevelName">Medium</span>: <span id="overBestVal">0</span></div>
-          <button class="action-btn" id="playAgainBtn" type="button" style="background:#4ade80;">Play Again</button>
+          <button class="action-btn" id="playAgainBtn" type="button" style="background:#4ade80; width:100%;">Play Again</button>
+          <div class="share-row">
+            <button class="share-btn wa" id="waShareBtn" type="button">📲 Challenge on WhatsApp</button>
+            <button class="share-btn copy" id="copyShareBtn" type="button">🔗 Share / Copy Score</button>
+          </div>
         </div>
       </div>
     </section>
@@ -995,6 +1169,25 @@
       </ol>
       <div class="lb-note" id="lbNote">Add your free Firebase config in code to sync globally across all players.</div>
     </section>
+
+    <!-- Achievements & Personal Stats -->
+    <section class="ach-card" aria-label="Achievements">
+      <div class="ach-header">
+        <span>🎖️ Badges</span>
+        <span class="ach-mini-stats">Games: <strong id="gamesPlayedVal">0</strong> • Best Streak: <strong id="bestStreakVal">0</strong></span>
+      </div>
+      <div class="ach-grid">
+        <div class="ach-badge" id="achFirst"><span>👋</span> First Slap</div>
+        <div class="ach-badge" id="achTen"><span>⚡</span> 10+ Club</div>
+        <div class="ach-badge" id="achStreak"><span>🔥</span> 5+ Streak</div>
+        <div class="ach-badge" id="achLegend"><span>👑</span> 30+ Legend</div>
+      </div>
+    </section>
+
+    <!-- Ready-to-use Ad / Sponsor Slot -->
+    <div class="sponsor-slot" aria-label="Sponsor space">
+      📢 Want to feature your brand / ad here? Contact <strong>ARPIT</strong>
+    </div>
 
     <!-- Sexy glowing credit badge -->
     <div class="credit-badge" aria-label="Created by Arpit">
@@ -1109,6 +1302,20 @@
     const nameModalEl = document.getElementById("nameModal");
     const nameInputEl = document.getElementById("nameInput");
     const saveNameBtn = document.getElementById("saveNameBtn");
+    const comboPillEl = document.getElementById("comboPill");
+    const comboTextEl = document.getElementById("comboText");
+    const waShareBtn = document.getElementById("waShareBtn");
+    const copyShareBtn = document.getElementById("copyShareBtn");
+    const gamesPlayedValEl = document.getElementById("gamesPlayedVal");
+    const bestStreakValEl = document.getElementById("bestStreakVal");
+    const achEls = {
+      first: document.getElementById("achFirst"),
+      ten: document.getElementById("achTen"),
+      streak: document.getElementById("achStreak"),
+      legend: document.getElementById("achLegend")
+    };
+    const PROFILE_STATS_KEY = "whackAFaceProfileStats_v1";
+    const GAME_LIVE_URL = "https://arpitadd.github.io/Game/";
 
     // Game state variables
     let currentLevel = "medium";
@@ -1119,6 +1326,8 @@
     let lastHoleIndex = -1;
     let alreadyHitThisPop = false;
     let beatHighScoreThisRound = false;
+    let currentStreak = 0;
+    let profileStats = loadProfileStats();
     let popTimeoutId = null;
     let nextPopTimeoutId = null;
     let countdownIntervalId = null;
@@ -1314,8 +1523,66 @@
       }
     }
 
-    // Spawn cartoon SVG stars and a floating "+1" at the hit hole
-    function spawnHitEffects(hole) {
+    // Load & save personal stats + achievements
+    function loadProfileStats() {
+      const fallback = { games: 0, bestStreak: 0, ach: { first: false, ten: false, streak: false, legend: false } };
+      try {
+        const raw = localStorage.getItem(PROFILE_STATS_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return {
+          games: Number(parsed.games) || 0,
+          bestStreak: Number(parsed.bestStreak) || 0,
+          ach: { ...fallback.ach, ...(parsed.ach || {}) }
+        };
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function saveProfileStats() {
+      try {
+        localStorage.setItem(PROFILE_STATS_KEY, JSON.stringify(profileStats));
+      } catch (err) {}
+    }
+
+    function renderProfileStats() {
+      gamesPlayedValEl.textContent = String(profileStats.games);
+      bestStreakValEl.textContent = String(profileStats.bestStreak);
+      Object.entries(achEls).forEach(([key, el]) => {
+        if (el) el.classList.toggle("unlocked", Boolean(profileStats.ach[key]));
+      });
+    }
+
+    function getComboMultiplier() {
+      if (currentStreak >= 6) return 3;
+      if (currentStreak >= 3) return 2;
+      return 1;
+    }
+
+    function updateComboUI() {
+      const mult = getComboMultiplier();
+      if (currentStreak >= 2) {
+        comboTextEl.textContent = mult > 1
+          ? `${currentStreak} Streak • x${mult} BONUS!`
+          : `${currentStreak} Streak!`;
+        comboPillEl.classList.add("active");
+        comboPillEl.classList.toggle("hot", mult >= 2);
+      } else {
+        comboPillEl.classList.remove("active", "hot");
+      }
+    }
+
+    function showGoFlash() {
+      const el = document.createElement("div");
+      el.className = "go-flash";
+      el.textContent = "SLAP!";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 680);
+    }
+
+    // Spawn cartoon SVG stars and a floating "+1" / "+2" / "+3" at the hit hole
+    function spawnHitEffects(hole, pointsEarned) {
       const fxLayer = hole.querySelector(".fx-layer");
       const starColors = ["#ffd93d", "#ff5d8f", "#4ade80", "#38bdf8", "#ff9f1c"];
 
@@ -1344,10 +1611,10 @@
         setTimeout(() => star.remove(), 650);
       }
 
-      // Floating "+1" text
+      // Floating "+1" / "+2" / "+3" text
       const plus = document.createElement("div");
       plus.className = "plus-one";
-      plus.textContent = "+1";
+      plus.textContent = pointsEarned > 1 ? `+${pointsEarned}🔥` : "+1";
       fxLayer.appendChild(plus);
       setTimeout(() => plus.remove(), 680);
     }
@@ -1409,6 +1676,11 @@
 
       popTimeoutId = setTimeout(() => {
         if (!isRunning) return;
+        // Face escaped unhit — reset combo streak!
+        if (!alreadyHitThisPop && currentStreak > 0) {
+          currentStreak = 0;
+          updateComboUI();
+        }
         hideActiveHole();
         nextPopTimeoutId = setTimeout(popNextFace, gapTime);
       }, showTime);
@@ -1421,8 +1693,26 @@
       if (index !== activeHoleIndex || alreadyHitThisPop) return;
 
       alreadyHitThisPop = true;
-      score += 1;
+      currentStreak += 1;
+      const pointsEarned = getComboMultiplier();
+      score += pointsEarned;
       scoreValEl.textContent = score;
+      updateComboUI();
+
+      // Track personal best streak & instant achievements
+      let statsChanged = false;
+      if (currentStreak > profileStats.bestStreak) {
+        profileStats.bestStreak = currentStreak;
+        statsChanged = true;
+      }
+      if (!profileStats.ach.first) { profileStats.ach.first = true; statsChanged = true; }
+      if (score >= 10 && !profileStats.ach.ten) { profileStats.ach.ten = true; statsChanged = true; }
+      if (currentStreak >= 5 && !profileStats.ach.streak) { profileStats.ach.streak = true; statsChanged = true; }
+      if (score >= 30 && !profileStats.ach.legend) { profileStats.ach.legend = true; statsChanged = true; }
+      if (statsChanged) {
+        saveProfileStats();
+        renderProfileStats();
+      }
 
       // Update and save high score immediately if beaten
       if (score > highScores[currentLevel]) {
@@ -1437,7 +1727,7 @@
       hole.classList.add("whacked");
 
       playSlapSound();
-      spawnHitEffects(hole);
+      spawnHitEffects(hole, pointsEarned);
 
       // Juicy dynamic feedback: bump score card & tiny board shake
       scoreCardEl.classList.remove("score-bump");
@@ -1472,10 +1762,13 @@
       overlayEl.classList.remove("show");
 
       score = 0;
+      currentStreak = 0;
       timeLeft = GAME_DURATION;
       lastHoleIndex = -1;
       beatHighScoreThisRound = false;
       isRunning = true;
+      updateComboUI();
+      showGoFlash();
 
       scoreValEl.textContent = "0";
       timeValEl.textContent = String(GAME_DURATION);
@@ -1514,6 +1807,13 @@
         saveHighScores();
       }
       updateHighScoreUI();
+      currentStreak = 0;
+      updateComboUI();
+
+      // Increment total personal games played
+      profileStats.games += 1;
+      saveProfileStats();
+      renderProfileStats();
 
       // Save score to local & global leaderboard (if connected)
       if (score > 0) {
@@ -1817,9 +2117,39 @@
       }
     });
 
+    // Viral Share text helper
+    function getShareMessage() {
+      const lvl = LEVELS[currentLevel].label;
+      const who = playerName || "I";
+      return `${who} scored ${score} pts on ${lvl} in Whack-a-Face! Can you beat this high score? Play now: ${GAME_LIVE_URL}`;
+    }
+
+    waShareBtn.addEventListener("click", () => {
+      const url = `https://wa.me/?text=${encodeURIComponent(getShareMessage())}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    copyShareBtn.addEventListener("click", async () => {
+      const msg = getShareMessage();
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "Whack-a-Face!", text: msg, url: GAME_LIVE_URL });
+          return;
+        }
+      } catch (err) {}
+      try {
+        await navigator.clipboard.writeText(msg);
+        copyShareBtn.textContent = "✅ Copied! Share it!";
+        setTimeout(() => { copyShareBtn.textContent = "🔗 Share / Copy Score"; }, 1800);
+      } catch (err) {
+        prompt("Copy & share your score:", msg);
+      }
+    });
+
     // Initialize UI on page load
     updatePlayerNameUI();
     updateHighScoreUI();
+    renderProfileStats();
     renderLeaderboard();
     initGlobalCloud();
     if (!playerName) {
