@@ -2007,12 +2007,67 @@
       } catch (err) {}
     }
 
-    // Play the right hit sound for the active mode
+    // Play a hilarious "SLAP + BOING!" cartoon sound for Friend / Ex mode
+    function playFriendSlapSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = ensureAudioReady();
+        if (!ctx) return;
+
+        const playBoingSlap = () => {
+          const dest = masterCompressor || ctx.destination;
+          const now = ctx.currentTime;
+          const pitchBoost = 1 + Math.min(currentStreak, 6) * 0.04;
+
+          // 1. Sharp palm smack transient
+          const smack = ctx.createBufferSource();
+          smack.buffer = slapNoiseBuffer;
+          const hp = ctx.createBiquadFilter();
+          hp.type = "bandpass";
+          hp.frequency.setValueAtTime(1850 * pitchBoost, now);
+          hp.Q.setValueAtTime(1.1, now);
+          const sg = ctx.createGain();
+          sg.gain.setValueAtTime(0.001, now);
+          sg.gain.linearRampToValueAtTime(1.5, now + 0.003);
+          sg.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          smack.connect(hp);
+          hp.connect(sg);
+          sg.connect(dest);
+          smack.start(now);
+          smack.stop(now + 0.09);
+
+          // 2. Funny springy cartoon "BOING!" bounce right after the slap
+          const boing = ctx.createOscillator();
+          const bg = ctx.createGain();
+          boing.type = "sine";
+          boing.frequency.setValueAtTime(220 * pitchBoost, now + 0.025);
+          boing.frequency.exponentialRampToValueAtTime(640 * pitchBoost, now + 0.095);
+          boing.frequency.exponentialRampToValueAtTime(340 * pitchBoost, now + 0.19);
+          bg.gain.setValueAtTime(0.0001, now + 0.025);
+          bg.gain.linearRampToValueAtTime(0.55, now + 0.038);
+          bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          boing.connect(bg);
+          bg.connect(dest);
+          boing.start(now + 0.025);
+          boing.stop(now + 0.24);
+        };
+
+        if (ctx.state === "suspended") {
+          ctx.resume().then(playBoingSlap).catch(() => {});
+        } else {
+          playBoingSlap();
+        }
+      } catch (err) {}
+    }
+
+    // Play the unique sound for each category
     function playHitSound() {
       if (currentMode === "elon") {
         playKaChingSound();
       } else if (currentMode === "kohli") {
         playCricketBatSound();
+      } else if (currentMode === "custom") {
+        playFriendSlapSound();
       } else {
         playSlapSound();
       }
