@@ -676,6 +676,217 @@
       }
     }
 
+    /* Live status ticker bar (Currently Playing, Total Users, Player Name) */
+    .live-strip {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 3px 0 rgba(44, 34, 90, 0.25);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: livePulse 1.4s ease-out infinite;
+    }
+
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75); }
+      70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .player-chip {
+      font-family: inherit;
+      cursor: pointer;
+      background: #fff3b0;
+      transition: transform 0.1s ease;
+    }
+
+    .player-chip:active {
+      transform: translateY(2px);
+    }
+
+    /* Global Leaderboard Card */
+    .leaderboard-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 0 var(--ink);
+    }
+
+    .lb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .lb-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .lb-mode-badge {
+      font-size: 0.65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: #fde68a;
+      color: var(--ink);
+    }
+
+    .lb-mode-badge.live {
+      background: #86efac;
+    }
+
+    .lb-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .lb-row {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(44, 34, 90, 0.05);
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .lb-row.me {
+      background: #fff3b0;
+      border: 2px solid var(--ink);
+    }
+
+    .lb-rank {
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .lb-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lb-score {
+      font-weight: 900;
+      color: var(--accent-pink);
+      font-size: 0.96rem;
+    }
+
+    .lb-empty {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #6b5e99;
+      padding: 8px 4px;
+    }
+
+    .lb-note {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #6b5e99;
+    }
+
+    /* Fullscreen Name Entry Modal */
+    .name-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 18, 52, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .name-modal.show {
+      display: flex;
+      animation: popIn 0.2s ease-out;
+    }
+
+    .name-modal-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card-bg);
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 10px 0 var(--ink);
+    }
+
+    .name-modal-card h2 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .name-modal-card p {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #6b5e99;
+      margin-bottom: 14px;
+    }
+
+    .name-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: center;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 3px solid var(--ink);
+      background: #fff;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .name-input:focus {
+      border-color: var(--accent-pink);
+      box-shadow: 0 0 0 3px rgba(255, 93, 143, 0.25);
+    }
+
     /* Landscape phones: fit everything comfortably without scrolling */
     @media (max-height: 620px) and (orientation: landscape) {
       body {
@@ -705,6 +916,20 @@
 
   <main class="game-shell">
     <h1 class="title">Whack-a-Face!</h1>
+
+    <!-- Live ticker: Online now, Total players, and Player name -->
+    <section class="live-strip" aria-label="Live game status">
+      <div class="live-pill" title="Players currently on this game">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span><strong id="onlineCountVal">1</strong> playing now</span>
+      </div>
+      <div class="live-pill" title="Total players who have played">
+        <span>👥 <strong id="totalPlayersVal">1</strong> played</span>
+      </div>
+      <button class="live-pill player-chip" id="editNameBtn" type="button" title="Change your player name">
+        <span>👤 <span id="playerNameVal">Player</span> ✎</span>
+      </button>
+    </section>
 
     <!-- Score, Timer, and High Score -->
     <section class="stats-bar" aria-label="Game stats">
@@ -759,6 +984,18 @@
 
     <p class="hint-text" id="hintText">Pick a level and press Start!</p>
 
+    <!-- Global High Score Leaderboard -->
+    <section class="leaderboard-card" aria-label="Global Leaderboard">
+      <div class="lb-header">
+        <div class="lb-title">🏆 Global Top 5 (<span id="lbLevelLabel">Medium</span>)</div>
+        <span class="lb-mode-badge" id="lbModeBadge">LOCAL ONLY</span>
+      </div>
+      <ol class="lb-list" id="lbList">
+        <li class="lb-empty">No scores yet — be the first!</li>
+      </ol>
+      <div class="lb-note" id="lbNote">Add your free Firebase config in code to sync globally across all players.</div>
+    </section>
+
     <!-- Sexy glowing credit badge -->
     <div class="credit-badge" aria-label="Created by Arpit">
       <div class="credit-badge-inner">
@@ -768,6 +1005,25 @@
       </div>
     </div>
   </main>
+
+  <!-- Player Name Prompt Modal -->
+  <div class="name-modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+    <div class="name-modal-card">
+      <h2 id="nameModalTitle">Enter Your Name!</h2>
+      <p>Join the Global Leaderboard &amp; beat the high score!</p>
+      <input
+        id="nameInput"
+        class="name-input"
+        type="text"
+        maxlength="18"
+        placeholder="e.g. Arpit"
+        autocomplete="nickname"
+      />
+      <button class="action-btn" id="saveNameBtn" type="button" style="background:#4ade80; width:100%;">
+        Let's Slap!
+      </button>
+    </div>
+  </div>
 
   <script>
     // Embedded face image (cropped to the face, untouched, base64-encoded JPEG)
@@ -804,6 +1060,22 @@
 
     const GAME_DURATION = 30; // seconds
     const STORAGE_KEY = "whackAFaceHighScores_v1";
+    const PLAYER_NAME_KEY = "whackAFacePlayerName_v1";
+    const PLAYER_ID_KEY = "whackAFacePlayerId_v1";
+    const COUNTED_USER_KEY = "whackAFaceCountedUser_v1";
+    const LOCAL_LB_KEY = "whackAFaceLocalLeaderboard_v1";
+
+    // =========================================================================
+    // OPTIONAL: Paste your FREE Firebase Realtime Database config below to make
+    // Global High Score, Total Users Played & Live Playing Now 100% real-time!
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      databaseURL: "",
+      projectId: "",
+      appId: ""
+    };
 
     // Grab DOM elements
     const gridEl = document.getElementById("grid");
@@ -826,6 +1098,17 @@
     const overLevelNameEl = document.getElementById("overLevelName");
     const overBestValEl = document.getElementById("overBestVal");
     const newBestBadgeEl = document.getElementById("newBestBadge");
+    const onlineCountValEl = document.getElementById("onlineCountVal");
+    const totalPlayersValEl = document.getElementById("totalPlayersVal");
+    const playerNameValEl = document.getElementById("playerNameVal");
+    const editNameBtn = document.getElementById("editNameBtn");
+    const lbLevelLabelEl = document.getElementById("lbLevelLabel");
+    const lbModeBadgeEl = document.getElementById("lbModeBadge");
+    const lbListEl = document.getElementById("lbList");
+    const lbNoteEl = document.getElementById("lbNote");
+    const nameModalEl = document.getElementById("nameModal");
+    const nameInputEl = document.getElementById("nameInput");
+    const saveNameBtn = document.getElementById("saveNameBtn");
 
     // Game state variables
     let currentLevel = "medium";
@@ -1232,6 +1515,11 @@
       }
       updateHighScoreUI();
 
+      // Save score to local & global leaderboard (if connected)
+      if (score > 0) {
+        submitScoreToLeaderboard(currentLevel, score);
+      }
+
       // Show game-over overlay
       finalScoreValEl.textContent = score;
       overLevelNameEl.textContent = LEVELS[currentLevel].label;
@@ -1251,6 +1539,7 @@
         currentLevel = level;
         diffButtons.forEach((b) => b.classList.toggle("active", b === btn));
         updateHighScoreUI();
+        renderLeaderboard();
 
         // If a round is currently running, restart cleanly on the new level
         if (isRunning) {
@@ -1262,8 +1551,261 @@
       });
     });
 
+    // =========================================================================
+    // Player Name, Leaderboard & Live Global Presence (Firebase RTDB optional)
+    // =========================================================================
+    function getOrCreatePlayerId() {
+      try {
+        let id = localStorage.getItem(PLAYER_ID_KEY);
+        if (!id) {
+          id = "p_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+          localStorage.setItem(PLAYER_ID_KEY, id);
+        }
+        return id;
+      } catch (err) {
+        return "p_" + Math.random().toString(36).slice(2, 10);
+      }
+    }
+
+    function getStoredName() {
+      try {
+        return (localStorage.getItem(PLAYER_NAME_KEY) || "").trim();
+      } catch (err) {
+        return "";
+      }
+    }
+
+    function setStoredName(name) {
+      try {
+        localStorage.setItem(PLAYER_NAME_KEY, name);
+      } catch (err) {}
+    }
+
+    const playerId = getOrCreatePlayerId();
+    let playerName = getStoredName();
+    let globalLbData = { easy: [], medium: [], hard: [] };
+    let isCloudLive = false;
+    let cloudApi = null; // Holds Firebase helpers once initialized
+
+    function updatePlayerNameUI() {
+      playerNameValEl.textContent = playerName || "Player";
+    }
+
+    function openNameModal() {
+      nameInputEl.value = playerName;
+      nameModalEl.classList.add("show");
+      setTimeout(() => nameInputEl.focus(), 60);
+    }
+
+    function handleSaveName() {
+      const cleaned = nameInputEl.value.trim().replace(/\s+/g, " ").slice(0, 18);
+      if (!cleaned) {
+        nameInputEl.focus();
+        return;
+      }
+      playerName = cleaned;
+      setStoredName(playerName);
+      updatePlayerNameUI();
+      nameModalEl.classList.remove("show");
+      hintTextEl.textContent = `Welcome, ${playerName}! Press Start to beat the high score!`;
+
+      // Update live presence name if connected to Firebase
+      if (cloudApi && cloudApi.updatePresenceName) {
+        cloudApi.updatePresenceName(playerName);
+      }
+      renderLeaderboard();
+    }
+
+    saveNameBtn.addEventListener("click", handleSaveName);
+    nameInputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleSaveName();
+    });
+    editNameBtn.addEventListener("click", openNameModal);
+
+    // Local leaderboard helpers (used immediately as fallback before Firebase is added)
+    function loadLocalLeaderboard() {
+      const fallback = { easy: [], medium: [], hard: [] };
+      try {
+        const raw = localStorage.getItem(LOCAL_LB_KEY);
+        return raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function saveLocalLeaderboard(lb) {
+      try {
+        localStorage.setItem(LOCAL_LB_KEY, JSON.stringify(lb));
+      } catch (err) {}
+    }
+
+    function submitScoreToLeaderboard(level, newScore) {
+      const displayName = playerName || "Player";
+
+      // Always update local fallback leaderboard
+      const localLb = loadLocalLeaderboard();
+      const list = Array.isArray(localLb[level]) ? localLb[level] : [];
+      const existing = list.find((item) => item.id === playerId);
+      if (!existing) {
+        list.push({ id: playerId, name: displayName, score: newScore });
+      } else {
+        existing.name = displayName;
+        if (newScore > existing.score) existing.score = newScore;
+      }
+      list.sort((a, b) => b.score - a.score);
+      localLb[level] = list.slice(0, 5);
+      saveLocalLeaderboard(localLb);
+
+      // Push to Firebase global leaderboard if connected
+      if (cloudApi && cloudApi.submitScore) {
+        cloudApi.submitScore(level, playerId, displayName, newScore);
+      }
+
+      renderLeaderboard();
+    }
+
+    // Render Top 5 safely using textContent (no XSS risk from player names)
+    function renderLeaderboard() {
+      lbLevelLabelEl.textContent = LEVELS[currentLevel].label;
+      lbModeBadgeEl.textContent = isCloudLive ? "LIVE GLOBAL" : "LOCAL ONLY";
+      lbModeBadgeEl.classList.toggle("live", isCloudLive);
+      lbNoteEl.style.display = isCloudLive ? "none" : "block";
+
+      const sourceList = isCloudLive
+        ? (globalLbData[currentLevel] || [])
+        : (loadLocalLeaderboard()[currentLevel] || []);
+
+      lbListEl.innerHTML = "";
+      if (sourceList.length === 0) {
+        const li = document.createElement("li");
+        li.className = "lb-empty";
+        li.textContent = "No scores yet — be the #1 champ!";
+        lbListEl.appendChild(li);
+        return;
+      }
+
+      const medals = ["🥇", "🥈", "🥉"];
+      sourceList.slice(0, 5).forEach((entry, idx) => {
+        const li = document.createElement("li");
+        li.className = "lb-row" + (entry.id === playerId ? " me" : "");
+
+        const rankSpan = document.createElement("span");
+        rankSpan.className = "lb-rank";
+        rankSpan.textContent = medals[idx] || `#${idx + 1}`;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "lb-name";
+        nameSpan.textContent = entry.name || "Player";
+
+        const scoreSpan = document.createElement("span");
+        scoreSpan.className = "lb-score";
+        scoreSpan.textContent = `${entry.score} pts`;
+
+        li.appendChild(rankSpan);
+        li.appendChild(nameSpan);
+        li.appendChild(scoreSpan);
+        lbListEl.appendChild(li);
+      });
+    }
+
+    // Dynamically initialize Firebase Realtime Database only if databaseURL is set
+    async function initGlobalCloud() {
+      if (!FIREBASE_CONFIG.databaseURL || !FIREBASE_CONFIG.databaseURL.startsWith("https://")) {
+        return;
+      }
+      try {
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+        const {
+          getDatabase,
+          ref,
+          set,
+          onValue,
+          onDisconnect,
+          runTransaction,
+          serverTimestamp
+        } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js");
+
+        const app = initializeApp(FIREBASE_CONFIG);
+        const db = getDatabase(app);
+
+        // 1. Live "Currently Playing" presence counter
+        const sessionRef = ref(db, `presence/${playerId}`);
+        const presenceAllRef = ref(db, "presence");
+
+        const setPresence = (nameVal) => {
+          set(sessionRef, {
+            name: nameVal || "Player",
+            at: serverTimestamp()
+          }).catch(() => {});
+        };
+
+        onDisconnect(sessionRef).remove();
+        setPresence(playerName);
+
+        onValue(presenceAllRef, (snap) => {
+          const val = snap.val();
+          const count = val ? Object.keys(val).length : 1;
+          onlineCountValEl.textContent = String(count);
+        });
+
+        // 2. "Total Users Played" unique counter (counted once per browser)
+        const totalUsersRef = ref(db, "stats/totalUsers");
+        try {
+          if (!localStorage.getItem(COUNTED_USER_KEY)) {
+            await runTransaction(totalUsersRef, (curr) => (curr || 0) + 1);
+            localStorage.setItem(COUNTED_USER_KEY, "1");
+          }
+        } catch (err) {}
+
+        onValue(totalUsersRef, (snap) => {
+          totalPlayersValEl.textContent = String(snap.val() || 1);
+        });
+
+        // 3. Global Top 5 Leaderboard listeners for Easy, Medium & Hard
+        ["easy", "medium", "hard"].forEach((lvl) => {
+          onValue(ref(db, `leaderboards/${lvl}`), (snap) => {
+            const obj = snap.val() || {};
+            const rows = Object.entries(obj)
+              .map(([id, data]) => ({
+                id,
+                name: data.name || "Player",
+                score: Number(data.score) || 0
+              }))
+              .sort((a, b) => b.score - a.score)
+              .slice(0, 5);
+            globalLbData[lvl] = rows;
+            if (lvl === currentLevel) renderLeaderboard();
+          });
+        });
+
+        cloudApi = {
+          updatePresenceName: setPresence,
+          submitScore: (level, id, nameVal, sc) => {
+            const entryRef = ref(db, `leaderboards/${level}/${id}`);
+            runTransaction(entryRef, (curr) => {
+              if (!curr || sc > (Number(curr.score) || 0)) {
+                return { name: nameVal, score: sc, updatedAt: Date.now() };
+              }
+              return curr;
+            }).catch(() => {});
+          }
+        };
+
+        isCloudLive = true;
+        renderLeaderboard();
+      } catch (err) {
+        console.warn("Firebase global sync skipped:", err);
+      }
+    }
+
     // Button listeners
-    startBtn.addEventListener("click", startGame);
+    startBtn.addEventListener("click", () => {
+      if (!playerName) {
+        openNameModal();
+        return;
+      }
+      startGame();
+    });
     restartBtn.addEventListener("click", startGame);
     playAgainBtn.addEventListener("click", startGame);
     soundBtn.addEventListener("click", () => {
@@ -1275,8 +1817,14 @@
       }
     });
 
-    // Initialize high score display on page load
+    // Initialize UI on page load
+    updatePlayerNameUI();
     updateHighScoreUI();
+    renderLeaderboard();
+    initGlobalCloud();
+    if (!playerName) {
+      openNameModal();
+    }
   </script>
 </body>
 </html>
