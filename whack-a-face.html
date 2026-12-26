@@ -2008,55 +2008,58 @@
       } catch (err) {}
     }
 
-    // Play a hilarious "SLAP + BOING!" cartoon sound for Friend / Ex mode
+    // Play a LOUD, unmistakably funny "SQUEAKY TOY + CARTOON BOING" for Friend / Ex mode
     function playFriendSlapSound() {
       if (!soundEnabled) return;
       try {
         const ctx = ensureAudioReady();
         if (!ctx) return;
 
-        const playBoingSlap = () => {
+        const playSqueakBoing = () => {
           const dest = masterCompressor || ctx.destination;
           const now = ctx.currentTime;
-          const pitchBoost = 1 + Math.min(currentStreak, 6) * 0.04;
+          const p = 1 + Math.min(currentStreak, 6) * 0.05;
 
-          // 1. Sharp palm smack transient
-          const smack = ctx.createBufferSource();
-          smack.buffer = slapNoiseBuffer;
-          const hp = ctx.createBiquadFilter();
-          hp.type = "bandpass";
-          hp.frequency.setValueAtTime(1850 * pitchBoost, now);
-          hp.Q.setValueAtTime(1.1, now);
-          const sg = ctx.createGain();
-          sg.gain.setValueAtTime(0.001, now);
-          sg.gain.linearRampToValueAtTime(1.5, now + 0.003);
-          sg.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
-          smack.connect(hp);
-          hp.connect(sg);
-          sg.connect(dest);
-          smack.start(now);
-          smack.stop(now + 0.09);
+          // 1. Loud rubber-duck / squeaky toy "SQUEAK!"
+          const sq = ctx.createOscillator();
+          const sqFilter = ctx.createBiquadFilter();
+          const sqGain = ctx.createGain();
+          sq.type = "sawtooth";
+          sq.frequency.setValueAtTime(520 * p, now);
+          sq.frequency.exponentialRampToValueAtTime(1180 * p, now + 0.06);
+          sq.frequency.exponentialRampToValueAtTime(680 * p, now + 0.14);
+          sqFilter.type = "bandpass";
+          sqFilter.frequency.setValueAtTime(1400 * p, now);
+          sqFilter.Q.setValueAtTime(2.0, now);
+          sqGain.gain.setValueAtTime(0.0001, now);
+          sqGain.gain.linearRampToValueAtTime(0.85, now + 0.01);
+          sqGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+          sq.connect(sqFilter);
+          sqFilter.connect(sqGain);
+          sqGain.connect(dest);
+          sq.start(now);
+          sq.stop(now + 0.18);
 
-          // 2. Funny springy cartoon "BOING!" bounce right after the slap
-          const boing = ctx.createOscillator();
+          // 2. Funny rising-falling cartoon "BOING-OING!" tail
+          const b = ctx.createOscillator();
           const bg = ctx.createGain();
-          boing.type = "sine";
-          boing.frequency.setValueAtTime(220 * pitchBoost, now + 0.025);
-          boing.frequency.exponentialRampToValueAtTime(640 * pitchBoost, now + 0.095);
-          boing.frequency.exponentialRampToValueAtTime(340 * pitchBoost, now + 0.19);
-          bg.gain.setValueAtTime(0.0001, now + 0.025);
-          bg.gain.linearRampToValueAtTime(0.55, now + 0.038);
-          bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
-          boing.connect(bg);
+          b.type = "triangle";
+          b.frequency.setValueAtTime(210 * p, now + 0.08);
+          b.frequency.exponentialRampToValueAtTime(720 * p, now + 0.16);
+          b.frequency.exponentialRampToValueAtTime(290 * p, now + 0.29);
+          bg.gain.setValueAtTime(0.0001, now + 0.08);
+          bg.gain.linearRampToValueAtTime(0.75, now + 0.095);
+          bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+          b.connect(bg);
           bg.connect(dest);
-          boing.start(now + 0.025);
-          boing.stop(now + 0.24);
+          b.start(now + 0.08);
+          b.stop(now + 0.34);
         };
 
         if (ctx.state === "suspended") {
-          ctx.resume().then(playBoingSlap).catch(() => {});
+          ctx.resume().then(playSqueakBoing).catch(() => {});
         } else {
-          playBoingSlap();
+          playSqueakBoing();
         }
       } catch (err) {}
     }
